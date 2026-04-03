@@ -1,0 +1,66 @@
+{
+  "skillId": "audio-novel-tts",
+  "name": "有声小说剧本转MP3",
+  "version": "1.0.0",
+  "description": "将 RunningHub AI 文本转语音工作流封装为 OpenClaw Skill，支持批量转换 JSON 格式的有声小说剧本为 MP3 音频文件。",
+  "author": "OpenClaw",
+  "license": "MIT",
+  "capabilities": [
+    "audio_generation",
+    "batch_processing",
+    "file_conversion"
+  ],
+  "entry": {
+    "type": "python",
+    "path": "scripts/main.py",
+    "args": [
+      "{{input}}",
+      "--api-key", "{{api_key}}",
+      "--output-dir", "{{output_dir}}"
+    ]
+  },
+  "parameters": {
+    "input": {
+      "type": "string",
+      "description": "输入的 JSON 剧本文件路径或目录",
+      "required": true
+    },
+    "api_key": {
+      "type": "string",
+      "description": "RunningHub API Key（可从环境变量 RUNNINGHUB_API_KEY 读取）",
+      "required": false
+    },
+    "output_dir": {
+      "type": "string",
+      "description": "输出目录路径",
+      "required": false
+    },
+    "batch": {
+      "type": "boolean",
+      "description": "是否批量处理目录中的所有 JSON 文件",
+      "default": false
+    },
+    "skip_existing": {
+      "type": "boolean",
+      "description": "跳过已存在的 MP3 文件",
+      "default": true
+    }
+  },
+  "env": {
+    "RUNNINGHUB_API_KEY": {
+      "description": "RunningHub 账户 API Key",
+      "required": true
+    }
+  },
+  "icons": {
+    "default": "icons/icon.png"
+  },
+  "tags": [
+    "audio",
+    "tts",
+    "text-to-speech",
+    "runninghub",
+    "novel",
+    "batch"
+  ]
+}

@@ -1,0 +1,30 @@
+# 有声小说剧本转MP3 配置
+
+workflow:
+  workflow_id: "2035271597854035970"  # RunningHub 工作流 ID
+  # api_key: ""  # 可选，建议使用环境变量 RUNNINGHUB_API_KEY
+
+paths:
+  input_dir: "./input"      # 输入目录（批量时使用）
+  output_dir: "./output"    # 输出目录
+  log_dir: "./logs"
+
+processing:
+  task_timeout: 1800        # 任务超时时间（秒，30分钟）
+  retry_attempts: 3         # 失败重试次数
+  submit_retries: 3         # 提交失败重试次数
+  submit_retry_delay: 30    # 提交重试等待时间（秒）
+  poll_interval: 5          # 轮询间隔（秒）
+
+node_mapping:
+  text_node:
+    node_id: "78"           # 文本输入节点 ID
+    field_name: "text"      # 字段名称
+
+# 是否使用文件上传模式（false 表示直接传文本）
+use_file_upload: false
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  datefmt: "%Y-%m-%d %H:%M:%S"
